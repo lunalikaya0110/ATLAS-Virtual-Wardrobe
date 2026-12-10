@@ -38,7 +38,7 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
-const API_URL = "/api/auth";
+const API_URL = `${import.meta.env.VITE_API_URL}/api/auth`;
 const TOKEN_KEY = "atlas_token";
 
 export function AuthProvider({ children }: { children: ReactNode }) {
@@ -109,7 +109,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
 
       try {
-        const response = await fetch("/api/auth/me", {
+        const response = await fetch(`${API_URL}/me`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },

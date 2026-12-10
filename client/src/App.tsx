@@ -10,7 +10,7 @@ import {
 import { useAuth } from "./contexts/AuthContext";
 import AuthScreen from "./components/AuthScreen";
 
-const WARDROBE_API = "/api/wardrobe";
+const WARDROBE_API = `${import.meta.env.VITE_API_URL}/api/wardrobe`;
 const TOKEN_KEY = "atlas_token";
 
 type ApiGarment = {
